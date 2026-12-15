@@ -1,5 +1,6 @@
 # Payment Compliance Orchestrator
 
+
 A UK payment compliance and human-in-the-loop sign-off console built with **C# (.NET 10), ASP.NET Core, Microsoft Semantic Kernel, Groq, and React (TypeScript)**.
 
 Designed for UK payment operations teams, this tool automates OFSI watchlist screening, exact `decimal` compliance fee calculations, and 24-hour rolling split-transfer checks (`£10,000` UK MLR structuring limit) while keeping humans in control of final sign-off. Low-risk payments auto-clear, while high-risk transfers route to a role-gated review queue where an `Ops Analyst` is blocked (`HTTP 403`) from overriding `Senior MLRO` approval requirements. When a `Senior MLRO` rejects a flagged payment, Semantic Kernel drafts a UK NCA Suspicious Activity Report (SAR) for review.
