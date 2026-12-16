@@ -1,45 +1,47 @@
 name: CI
+
 on:
-push:
-branches: [ main ]
-pull_request:
-branches: [ main ]
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
 jobs:
-build-and-test:
-runs-on: ubuntu-latest
-steps:
-• 
-name: Checkout repository
-uses: actions/checkout@v4
-• 
-name: Setup Node.js
-uses: actions/setup-node@v4
-with:
-node-version: '20'
-• 
-name: Build React UI
-run: |
-npm install
-npm run build
-mkdir -p wwwroot
-cp -r dist/* wwwroot/
-• 
-name: Setup .NET 10
-uses: actions/setup-dotnet@v4
-with:
-dotnet-version: '10.0.x'
-• 
-name: Restore and build .NET projects
-run: |
-dotnet restore kernal_compliance.csproj
-dotnet build kernal_compliance.csproj --configuration Release --no-restore
-• 
-name: Run xUnit integration tests
-env:
-GROQ_API_KEY: "dummy_ci_key_for_deterministic_tests"
-run: |
-dotnet run --project kernal_compliance.csproj --urls "http://localhost:5000" &
-SERVER_PID=$!
-sleep 5
-dotnet test complianceApi.Tests.csproj
-kill $SERVER_PID
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build React UI
+        run: |
+          npm install
+          npm run build
+          mkdir -p wwwroot
+          cp -r dist/* wwwroot/
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore and build .NET projects
+        run: |
+          dotnet restore kernal_compliance.csproj
+          dotnet build kernal_compliance.csproj --configuration Release --no-restore
+
+      - name: Run xUnit integration tests
+        env:
+          GROQ_API_KEY: "dummy_ci_key_for_deterministic_tests"
+        run: |
+          dotnet run --project kernal_compliance.csproj --urls "http://localhost:5000" &
+          SERVER_PID=$!
+          sleep 5
+          dotnet test complianceApi.Tests.csproj
+          kill $SERVER_PID
