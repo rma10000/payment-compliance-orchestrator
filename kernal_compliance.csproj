@@ -14,5 +14,7 @@
     <PackageReference Include="Pgvector" Version="0.3.0" />
     <PackageReference Include="Pgvector.Dapper" Version="0.3.0" />
     <PackageReference Include="SmartComponents.LocalEmbeddings" Version="0.1.0-preview10148" />
+    <Compile Remove="PipelineEvalTests.cs" />
   </ItemGroup>
+
 </Project>
