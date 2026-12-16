@@ -1,5 +1,7 @@
 # Payment Compliance Orchestrator
 
+[![CI](https://github.com/rma10000/payment-compliance-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/rma10000/payment-compliance-orchestrator/actions/workflows/ci.yml)
+
 A UK payment compliance and human sign-off tool built with C# (.NET 10), ASP.NET Core, Microsoft Semantic Kernel, Groq, and React (TypeScript) that checks OFSI watchlists, catches split transfers over the £10,000 UK limit, blocks unauthorised overrides (HTTP 403), and drafts UK NCA Suspicious Activity Reports (£0 runtime cost)
 
 ---
