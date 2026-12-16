@@ -134,6 +134,8 @@ Test summary: total: 3, failed: 0, succeeded: 3, skipped: 0, duration: 3.4s
 ## Project Structure
 ```diff
 @@ payment-compliance-orchestrator/ @@
+
++ ├── .env.example
   ├── .gitignore
   ├── PaymentComplianceOrchestrator.slnx
 + ├── kernal_compliance.csproj     # ASP.NET Core .NET 10 web API project
