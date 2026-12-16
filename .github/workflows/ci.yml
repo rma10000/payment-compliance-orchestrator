@@ -34,15 +34,24 @@ jobs:
       - name: Restore and build .NET projects
         run: |
           dotnet remove kernal_compliance.csproj package SmartComponents.LocalEmbeddings || true
-          dotnet restore kernal_compliance.csproj --source https://nuget.org
+          dotnet restore kernal_compliance.csproj
           dotnet build kernal_compliance.csproj --configuration Release --no-restore
+          dotnet restore complianceApi.Tests.csproj
 
       - name: Run xUnit integration tests
         env:
           GROQ_API_KEY: "dummy_ci_key_for_deterministic_tests"
         run: |
-          dotnet run --project kernal_compliance.csproj --urls "http://localhost:5000" &
+          dotnet run --project kernal_compliance.csproj --no-build --configuration Release --urls "http://localhost:5000" &
           SERVER_PID=$!
-          sleep 5
-          dotnet test complianceApi.Tests.csproj
-          kill $SERVER_PID
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in {1..30}; do
+            if curl -s http://localhost:5000 > /dev/null; then
+              echo "Server is ready on port 5000"
+              break
+            fi
+            sleep 1
+          done
+
+          dotnet test complianceApi.Tests.csproj --no-restore
