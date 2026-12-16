@@ -27,7 +27,8 @@ This console turns payment screening and sign-off into a controlled, step-by-ste
 ---
 ## System Design
 
-![System Design](docs/paymentcompaliancesysdesign.png)
+<img width="846" height="160" alt="image" src="https://github.com/user-attachments/assets/7c642a89-0b9f-4529-a6bf-7a34fce92e1e" />
+
 
 ---
 
